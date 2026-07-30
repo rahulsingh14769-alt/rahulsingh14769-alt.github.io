@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,29 +6,84 @@
 
 @layer base {
   :root {
-    --bg-primary: #f8fafc;
-    --bg-secondary: #f1f5f9;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --border-color: #e2e8f0;
-  }
-
-  .dark {
-    --bg-primary: #020617;
-    --bg-secondary: #0f172a;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --border-color: #1e293b;
+    --bg: #0b0c10;
+    --bg-elevated: #17161a;
+    --text: #efefef;
+    --muted: #838998;
+    --cyan: #66d9ed;
+    --orchid: #9440e8;
+    --ember: #ffbc7d;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, sans-serif;
   }
 
   body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    @apply bg-night-950 text-night-100 font-sans antialiased;
+    background-color: var(--bg);
+    color: var(--text);
   }
+
+  ::selection {
+    background: rgba(102, 217, 237, 0.28);
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .mono-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-night-400;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl;
+  }
+
+  .glass-card {
+    @apply border border-white/10 bg-white/[0.03] backdrop-blur-sm transition;
+  }
+
+  .glass-card:hover {
+    @apply border-cyan-brand/30 bg-white/[0.05];
+  }
+}
+
+/* CSS cube helpers for hero atmosphere */
+.cube {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  transform-style: preserve-3d;
+}
+
+.cube span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(70, 74, 86, 0.95), rgba(24, 26, 32, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cube .front {
+  transform: translateZ(70px);
+}
+.cube .back {
+  transform: rotateY(180deg) translateZ(70px);
+}
+.cube .right {
+  transform: rotateY(90deg) translateZ(70px);
+  background: linear-gradient(160deg, rgba(255, 188, 125, 0.35), rgba(30, 32, 40, 0.95));
+}
+.cube .left {
+  transform: rotateY(-90deg) translateZ(70px);
+}
+.cube .top {
+  transform: rotateX(90deg) translateZ(70px);
+  background: linear-gradient(180deg, rgba(255, 188, 125, 0.55), rgba(60, 62, 72, 0.9));
+}
+.cube .bottom {
+  transform: rotateX(-90deg) translateZ(70px);
 }
