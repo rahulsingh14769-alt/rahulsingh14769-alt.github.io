@@ -1,106 +1,101 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { ThemeToggle } from './ThemeToggle';
-
-const navLinks = [
-  { path: '/', label: 'Home' },
-  { path: '/about', label: 'About' },
-  { path: '/experience', label: 'Experience' },
-  { path: '/work', label: 'Work' },
-  { path: '/contact', label: 'Contact' },
-];
+import { navItems, personalInfo } from '../data/portfolioData';
 
 export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('home');
 
-  const isActive = (path: string) => {
-    if (path === '/') {
-      return location.pathname === '/';
-    }
-    return location.pathname === path;
-  };
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const ids = navItems.map((n) => n.id);
+      let current = 'home';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 120) current = id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo / Name */}
-          <Link to="/" className="flex flex-col">
-            <span className="text-xl font-bold text-indigo-500">Rahul Singh</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
-              Senior Java Fullstack Developer
-            </span>
-          </Link>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition ${
+        scrolled ? 'border-b border-white/5 bg-night-950/80 backdrop-blur-md' : 'bg-transparent'
+      }`}
+    >
+      <div className="section-shell flex h-16 items-center justify-between md:h-20">
+        <a href="#home" className="font-mono text-lg font-semibold tracking-tight">
+          <span className="text-cyan-brand">{personalInfo.logoName}</span>
+          <span className="text-orchid">._</span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`text-sm font-medium transition-colors duration-200 ${
-                  isActive(link.path)
-                    ? 'text-indigo-500 border-b-2 border-indigo-500'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400'
-                }`}
+        <nav className="hidden items-center gap-7 lg:flex">
+          {navItems.map((item, index) => (
+            <a
+              key={item.id}
+              href={item.href}
+              className={`group relative font-mono text-xs tracking-wide transition ${
+                active === item.id ? 'text-white' : 'text-night-300 hover:text-white'
+              }`}
+            >
+              <span className="absolute -top-3 left-0 text-[9px] text-night-500">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="text-night-500">// </span>
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={personalInfo.resumePath}
+            download
+            className="border border-white/15 px-3 py-1.5 font-mono text-xs text-night-100 transition hover:border-cyan-brand/50 hover:text-cyan-brand"
+          >
+            resume
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          className="inline-flex items-center justify-center border border-white/10 p-2 text-white lg:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="border-t border-white/5 bg-night-950/95 backdrop-blur-md lg:hidden">
+          <div className="section-shell flex flex-col gap-4 py-5">
+            {navItems.map((item, index) => (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="font-mono text-sm text-night-200"
               >
-                {link.label}
-              </Link>
+                <span className="text-night-500">{String(index + 1).padStart(2, '0')} // </span>
+                {item.label}
+              </a>
             ))}
             <a
-              href="/resume.pdf"
+              href={personalInfo.resumePath}
               download
-              className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors duration-200"
+              className="font-mono text-sm text-cyan-brand"
+              onClick={() => setOpen(false)}
             >
-              Resume
+              resume
             </a>
-            <ThemeToggle />
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-2 md:hidden">
-            <ThemeToggle />
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden py-4 border-t border-slate-200 dark:border-slate-700">
-            <div className="flex flex-col space-y-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`text-base font-medium transition-colors duration-200 ${
-                    isActive(link.path)
-                      ? 'text-indigo-500'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <a
-                href="/resume.pdf"
-                download
-                className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors duration-200 text-center"
-              >
-                Resume
-              </a>
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+      )}
+    </header>
   );
 }
