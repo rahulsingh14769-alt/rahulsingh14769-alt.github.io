@@ -17,11 +17,14 @@ npm install
 npm run dev
 ```
 
-## Build & deploy
+## Build & GitHub Pages
+
+This repo is a `username.github.io` site, so Pages serves from the **`main` branch root**.
+After building, production files must live at the repo root (not `/src/main.tsx`).
 
 ```bash
-npm run build
-npm run deploy
+npm run pages   # build + sync dist → root index.html + assets/
 ```
 
-Deploys the `dist/` folder to GitHub Pages via `gh-pages`.
+Commit the synced root `index.html` and `assets/` so the live site loads real `.js` modules.
+For local development, `npm run dev` restores the Vite entry from `index.vite.html`.

@@ -5,11 +5,14 @@
   "type": "module",
   "homepage": "https://rahulsingh14769-alt.github.io/",
   "scripts": {
+    "predev": "cp index.vite.html index.html",
     "dev": "vite",
+    "prebuild": "cp index.vite.html index.html",
     "build": "tsc -b && vite build",
+    "pages": "npm run build && node scripts/sync-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "predeploy": "npm run pages",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
