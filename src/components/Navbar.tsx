@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, MousePointer2, Sun, X } from 'lucide-react';
+import { Gamepad2, Menu, Moon, MousePointer2, Sun, X } from 'lucide-react';
 import { navItems, personalInfo } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 
@@ -53,6 +53,15 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('replay-welcome-game'))}
+            className="hidden rounded-lg border border-ink-300/20 p-2 text-ink-600 transition hover:border-cyan-400/40 hover:text-cyan-600 dark:border-white/10 dark:text-ink-200 dark:hover:text-cyan-300 sm:inline-flex"
+            aria-label="Play welcome game"
+            title="Play welcome game"
+          >
+            <Gamepad2 className="h-4 w-4" />
+          </button>
           <button
             type="button"
             onClick={toggleCursor}
