@@ -10,6 +10,17 @@ Personal portfolio for **Rahul Singh**, Senior Java Fullstack Developer.
 - Tailwind CSS
 - Framer Motion
 
+## Features
+
+- Dark-first glassmorphism UI with theme switcher
+- Typewriter hero + floating tech badges
+- Filterable bento skills grid
+- Collapsible experience timeline
+- Project cards with architecture deep-dive modal
+- Interactive terminal (`help`, `skills`, `contact`, `cat experience.txt`)
+- Contact form with validation + availability indicator
+- Cursor follow effect (toggleable) and scroll progress FAB
+
 ## Develop
 
 ```bash

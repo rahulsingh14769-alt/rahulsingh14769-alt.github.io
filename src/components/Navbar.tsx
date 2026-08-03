@@ -1,21 +1,21 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, MousePointer2, Sun, X } from 'lucide-react';
 import { navItems, personalInfo } from '../data/portfolioData';
+import { useTheme } from '../context/ThemeContext';
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('home');
+  const { theme, toggleTheme, cursorEnabled, toggleCursor } = useTheme();
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      const ids = navItems.map((n) => n.id);
+      setScrolled(window.scrollY > 16);
       let current = 'home';
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        if (el.getBoundingClientRect().top <= 120) current = id;
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= 120) current = item.id;
       }
       setActive(current);
     };
@@ -27,72 +27,76 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition ${
-        scrolled ? 'border-b border-white/5 bg-night-950/80 backdrop-blur-md' : 'bg-transparent'
-      }`}
+        scrolled ? 'border-b border-white/5 bg-ink-950/70 backdrop-blur-xl dark:bg-ink-950/70' : ''
+      } ${scrolled && theme === 'light' ? 'bg-white/70' : ''}`}
     >
-      <div className="section-shell flex h-16 items-center justify-between md:h-20">
-        <a href="#home" className="font-mono text-lg font-semibold tracking-tight">
-          <span className="text-cyan-brand">{personalInfo.logoName}</span>
-          <span className="text-orchid">._</span>
+      <div className="section-shell flex h-16 items-center justify-between md:h-[4.25rem]">
+        <a href="#home" className="font-mono text-base font-semibold tracking-tight">
+          <span className="text-cyan-600 dark:text-cyan-300">{personalInfo.logoName}</span>
+          <span className="text-violet-500 dark:text-violet-400">._</span>
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex">
-          {navItems.map((item, index) => (
+        <nav className="hidden items-center gap-6 lg:flex">
+          {navItems.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              className={`group relative font-mono text-xs tracking-wide transition ${
-                active === item.id ? 'text-white' : 'text-night-300 hover:text-white'
+              className={`font-mono text-xs tracking-wide transition ${
+                active === item.id
+                  ? 'text-cyan-600 dark:text-cyan-300'
+                  : 'text-ink-500 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white'
               }`}
             >
-              <span className="absolute -top-3 left-0 text-[9px] text-night-500">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span className="text-night-500">// </span>
               {item.label}
             </a>
           ))}
-          <a
-            href={personalInfo.resumePath}
-            download
-            className="border border-white/15 px-3 py-1.5 font-mono text-xs text-night-100 transition hover:border-cyan-brand/50 hover:text-cyan-brand"
-          >
-            resume
-          </a>
         </nav>
 
-        <button
-          type="button"
-          className="inline-flex items-center justify-center border border-white/10 p-2 text-white lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleCursor}
+            className="hidden rounded-lg border border-ink-300/20 p-2 text-ink-600 transition hover:border-cyan-400/40 hover:text-cyan-600 dark:border-white/10 dark:text-ink-200 dark:hover:text-cyan-300 sm:inline-flex"
+            aria-label="Toggle cursor effect"
+            title="Toggle cursor effect"
+          >
+            <MousePointer2 className={`h-4 w-4 ${cursorEnabled ? 'text-cyan-500' : ''}`} />
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="rounded-lg border border-ink-300/20 p-2 text-ink-600 transition hover:border-cyan-400/40 dark:border-white/10 dark:text-ink-200"
+            aria-label="Toggle theme"
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <a href={personalInfo.resumePath} download className="btn-primary hidden !px-3 !py-2 text-xs sm:inline-flex">
+            Resume
+          </a>
+          <button
+            type="button"
+            className="inline-flex rounded-lg border border-ink-300/20 p-2 lg:hidden dark:border-white/10"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (
-        <div className="border-t border-white/5 bg-night-950/95 backdrop-blur-md lg:hidden">
-          <div className="section-shell flex flex-col gap-4 py-5">
-            {navItems.map((item, index) => (
+        <div className="border-t border-ink-300/10 bg-white/90 backdrop-blur-xl dark:border-white/5 dark:bg-ink-950/95 lg:hidden">
+          <div className="section-shell flex flex-col gap-3 py-4">
+            {navItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="font-mono text-sm text-night-200"
+                className="font-mono text-sm text-ink-700 dark:text-ink-200"
               >
-                <span className="text-night-500">{String(index + 1).padStart(2, '0')} // </span>
                 {item.label}
               </a>
             ))}
-            <a
-              href={personalInfo.resumePath}
-              download
-              className="font-mono text-sm text-cyan-brand"
-              onClick={() => setOpen(false)}
-            >
-              resume
-            </a>
           </div>
         </div>
       )}

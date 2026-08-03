@@ -1,28 +1,35 @@
+import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollProgress } from './components/ScrollProgress';
 import { BackToTop } from './components/BackToTop';
+import { CursorFollow } from './components/CursorFollow';
 import Hero from './components/Hero';
-import Expertise from './components/Expertise';
-import Work from './components/Work';
+import Skills from './components/Skills';
 import Experience from './components/Experience';
+import Work from './components/Work';
+import Terminal from './components/Terminal';
 import Contact from './components/Contact';
 
 function App() {
   return (
-    <div className="min-h-screen bg-night-950 text-night-100">
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Hero />
-        <Expertise />
-        <Work />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-      <BackToTop />
-    </div>
+    <ThemeProvider>
+      <div className="min-h-screen bg-ink-50 text-ink-900 dark:bg-ink-950 dark:text-ink-100">
+        <ScrollProgress />
+        <CursorFollow />
+        <Navbar />
+        <main>
+          <Hero />
+          <Skills />
+          <Experience />
+          <Work />
+          <Terminal />
+          <Contact />
+        </main>
+        <Footer />
+        <BackToTop />
+      </div>
+    </ThemeProvider>
   );
 }
 
